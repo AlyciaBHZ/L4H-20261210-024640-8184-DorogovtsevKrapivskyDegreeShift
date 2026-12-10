@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset yields a singleton and the full subset yields a simplex one dimension above the parent.",
+      "clause": "growth",
+      "conclusion": "The base case is the single seed face. The union retains existing faces and introduces exactly the faces containing each new vertex and a subset of its parent.",
+      "definitions": "Nested finite sets store the faces and their vertices. The powerset image inserts the assigned vertex into each subset.",
+      "dependencies": "The recursion uses finite unions, powersets and images with vertex comparisons supplied by DecidableEq V.",
+      "hypotheses": "Injectivity on step-parent pairs and exclusion of the seed give distinct new labels within each step and across steps.",
+      "nonvacuity": "Generation one has two singleton faces and their edge for every admissible labeling, as in the source figure.",
+      "quantifiers": "Every natural step s+1 ranges over all parents in the previous family and every subset of each parent.",
+      "scope_and_credit": "The growth rule encodes the unconstrained model of Dorogovtsev and Krapivsky in §II.A on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A simplex with no coface of the requisite dimension has an empty filter and upper degree zero.",
+      "clause": "upper-degree",
+      "conclusion": "The returned value counts the cofaces of the next higher dimension, matching the upper degree defined on page 2.",
+      "definitions": "The filter selects cofaces containing τ and having exactly one more vertex, then takes the cardinality.",
+      "dependencies": "Inclusion and cardinality use finite vertex sets and the finite family defined by the growth rule.",
+      "hypotheses": "The manuscript places τ in C_n. The existential binder of degreeSet supplies this membership at every use in the conjecture.",
+      "nonvacuity": "The first-generation edge contributes one to the degree of each of the two vertices, as in the paper.",
+      "quantifiers": "For each simplex τ, the count ranges over all candidate cofaces ρ in the same finite generation.",
+      "scope_and_credit": "Page 2 defines the upper degree and identifies its dimension-zero case with ordinary vertex degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero degree is included when attained, and a dimension with no faces gives the empty degree set.",
+      "clause": "distinct-values",
+      "conclusion": "Each attained value occurs once in the set. Sorting this finite set recovers the ascending distinct list of Eq. (32).",
+      "definitions": "The comprehension is the set of values of upperDegree over the finite collection of faces of dimension d.",
+      "dependencies": "The degreeSet comprehension uses the previously defined upperDegree and equality of natural numbers.",
+      "hypotheses": "The membership condition τ ∈ C and the cardinality d+1 fix both the generation and the dimension.",
+      "nonvacuity": "For n=2 and d=1 the two distinct values 0 and 1 are attained, as recorded in Eq. (33).",
+      "quantifiers": "A natural number k is included exactly when a face τ of size d+1 in C has upper degree k.",
+      "scope_and_credit": "Eq. (32) of Dorogovtsev and Krapivsky defines the distinct values. Their later lists Q track multiplicities as well.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Generation zero uses only the seed. The total label function is used by the recursion only at positive steps and at the actual preceding faces.",
+      "clause": "vertex-labels",
+      "conclusion": "These hypotheses give each actual parent its own fresh vertex. Relabeling vertices preserves subset relations and coface counts.",
+      "definitions": "Function.uncurry v takes a pair of a natural-number generation and a finite vertex set as a single argument.",
+      "dependencies": "Decidable equality supplies the finite-set operations. Both freshness conditions are explicit premises of the proposition.",
+      "hypotheses": "The uncurried function is injective, and for all step-parent arguments its value differs from v₀.",
+      "nonvacuity": "For V=ℕ and seed zero, encode a finite set by the sum of its distinct powers of two, pair that code with the step, and add one.",
+      "quantifiers": "The outer quantifiers range over all vertex types in Type equipped with decidable equality, initial vertices and admissible assignments.",
+      "scope_and_credit": "The paper specifies fresh vertices of actual parents. TrureTuring makes the same rule explicit using a total injective assignment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed case has d=1 and n=2. At the general lower bound n=d+1, natural subtraction gives n−d=1.",
+      "clause": "dimension-shift",
+      "conclusion": "The target is the full equality of the two degree sets in Eq. (34). A positive proof establishes the stated conjecture.",
+      "definitions": "The left uses degreeSet at dimension d in generation n. The right inserts zero into degreeSet at dimension zero in generation n−d.",
+      "dependencies": "The equality uses the three target definitions, natural subtraction and insertion in Set ℕ. The standalone target imports Mathlib.",
+      "hypotheses": "The seed and fresh labeling are as above, and the two bounds coincide with those immediately after Eq. (34).",
+      "nonvacuity": "In the first allowed case, the paper gives K^(1)(2)={0,1} and K^(0)(1)={1}. The adjoined zero appears explicitly.",
+      "quantifiers": "The identity ranges over all natural d and n with 1 ≤ d and d+1 ≤ n, for every admissible choice of vertex labels.",
+      "scope_and_credit": "Dorogovtsev and Krapivsky pose Eq. (34) in the 2025 preprint. The fixed TrureTuring result proves that same equality and range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5feab6d6d974d78f98ae56a0865beeabe36af15a5600e6987ba6c03b2860eb97",
+  "repository": "lean4human/L4H-20261210-024640-8184-DorogovtsevKrapivskyDegreeShift",
+  "reviewer_operation": "site-review-lMBNqBpw1pYb1BDMIqf88rp8NjaZHzSpKngoQ32OXD0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and §II.A on pages 1–2 give the seed and unconstrained growth. Page 2 defines the upper degree and Eq. (32) on page 4 defines its distinct ascending list. Eq. (34) and the sentence immediately after it on page 5 supply the asserted equality and both bounds. The five clause pairs account for growth, degree, distinct values, fresh labels and the quantified shift. Each pair is anchored in the frozen manuscript and Lean target.",
+  "source_digest": "2c2da55c93d668f88af62bdc14ab8a06045052d944785d53c677727ab76f3639",
+  "target_id": "proposition"
+}
