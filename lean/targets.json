@@ -24,6 +24,30 @@
           "value": "该恒等式将所有正维数单纯形的互异上度值归结为较早一代的普通顶点度，再加入零值。它刻画了代次与维数之差固定时上度集合的稳定性，并解释极端互异上度值的维数平移关系。"
         }
       },
+      "review": {
+        "boundary_cases": "Generation zero supplies only the seed. The first case is d=1 and n=2, and n=d+1 is the lower boundary for each positive dimension.",
+        "correspondence": {
+          "conclusion": "The distinct upper degrees of d-faces at generation n equal the distinct vertex degrees at generation n−d with zero adjoined.",
+          "correspondence": "Powerset and insert form each new face, filter and card count upper cofaces, and sorting the attained degree set recovers the ascending distinct list.",
+          "definitions": "The recursion encodes §II.A and the coface count encodes the upper degree from page 2. The set of attained degrees encodes Eq. (32).",
+          "hypotheses": "The process begins with a single vertex. The growth is unconstrained and assigns a fresh vertex to every previous face. The Lean premises encode freshness and preserve both arithmetic bounds.",
+          "reviewer": "site-review-lMBNqBpw1pYb1BDMIqf88rp8NjaZHzSpKngoQ32OXD0",
+          "scope": "The obligation is the entire conjectured equality of Eq. (34). The paper poses separate statements on multiplicities and on constrained models.",
+          "source_statement": "The conjecture is Eq. (34) on page 5 of the fixed arXiv version, with both bounds in the sentence immediately following the equation."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the growth and degrees locally. The proof candidate cites the fixed TrureTuring declaration.",
+        "domains": "Vertex labels range over an arbitrary Type with decidable equality. Generations, dimensions and degrees are natural numbers, and faces and families are finite.",
+        "evidence": {
+          "audit_sha256": "4d7e97fba45e22cf36838222afb25bcd31bd017347a116c35ba63255d143ab90",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5feab6d6d974d78f98ae56a0865beeabe36af15a5600e6987ba6c03b2860eb97"
+        },
+        "nonvacuity": "With vertex labels in ℕ, pairing the step with the binary code of the parent and adding one provides an admissible map away from seed zero.",
+        "preparer": "site-publication-47b9251a6147555cfc4f1281fdd0dd7785f54a47",
+        "reviewer": "site-review-lMBNqBpw1pYb1BDMIqf88rp8NjaZHzSpKngoQ32OXD0",
+        "source_sha256": "2c2da55c93d668f88af62bdc14ab8a06045052d944785d53c677727ab76f3639",
+        "target_digest": "d708c89e4cf2fd2a0fe9944f381fd0ba9e07542d10da9411cc224fd5ee474a22"
+      },
       "source": {
         "authors": [
           "S. N. Dorogovtsev",
@@ -35,7 +59,7 @@
         "revision": "47b9251a6147555cfc4f1281fdd0dd7785f54a47",
         "sha256": "2c2da55c93d668f88af62bdc14ab8a06045052d944785d53c677727ab76f3639"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d708c89e4cf2fd2a0fe9944f381fd0ba9e07542d10da9411cc224fd5ee474a22"
     }
   }
