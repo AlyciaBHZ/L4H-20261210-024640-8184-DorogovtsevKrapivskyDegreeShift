@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the unconstrained deterministic simplicial complex (DSC) model, define the finite family $C_s$ of nonempty simplices by\n$$\nC_0=\\{\\{v_0\\}\\},\\qquad\nC_{s+1}=C_s\\cup\\bigcup_{\\sigma\\in C_s}\n\\bigl\\{\\{v(s+1,\\sigma)\\}\\cup\\beta:\\beta\\subseteq\\sigma\\bigr\\}.\n$$\nHere $\\beta$ may be empty.",
+      "id": "growth",
+      "lean_fragment": "def DorogovtsevKrapivskyDegreeShift.dsc {V : Type} [DecidableEq V]\n    (v₀ : V) (v : ℕ → Finset V → V) : ℕ → Finset (Finset V)\n  | 0 => {{v₀}}\n  | s + 1 => DorogovtsevKrapivskyDegreeShift.dsc v₀ v s ∪\n      (DorogovtsevKrapivskyDegreeShift.dsc v₀ v s).biUnion\n        (fun σ => σ.powerset.image (fun β => insert (v (s + 1) σ) β))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $d$-simplex has $d+1$ vertices. For any $\\tau\\in C_n$, define its upper degree by\n$$\nk_{C_n}(\\tau)=\\#\\{\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\}.\n$$",
+      "id": "upper-degree",
+      "lean_fragment": "def DorogovtsevKrapivskyDegreeShift.upperDegree {V : Type} [DecidableEq V]\n    (C : Finset (Finset V)) (τ : Finset V) : ℕ :=\n  (C.filter (fun ρ => τ ⊆ ρ ∧ ρ.card = τ.card + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let\n$$\nK^{(d)}(n)=\\{k_{C_n}(\\tau):\\tau\\in C_n,\\ |\\tau|=d+1\\}\n$$\nbe the set of distinct upper degrees of the $d$-simplices at generation $n$.",
+      "id": "distinct-values",
+      "lean_fragment": "def DorogovtsevKrapivskyDegreeShift.degreeSet {V : Type} [DecidableEq V]\n    (C : Finset (Finset V)) (d : ℕ) : Set ℕ :=\n  {k | ∃ τ ∈ C, τ.card = d + 1 ∧ DorogovtsevKrapivskyDegreeShift.upperDegree C τ = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $V$ be any type with decidable equality, $v_0\\in V$ a primordial vertex, and $v:\\mathbb N\\times\\operatorname{Finset}(V)\\to V$ an injective map such that $v(s,\\sigma)\\ne v_0$ for all $s\\in\\mathbb N$ and finite subsets $\\sigma$ of $V$. Thus each step and each existing simplex receive their own fresh vertex. The growth starts from a single vertex and proceeds without a dimension constraint.",
+      "id": "vertex-labels",
+      "lean_fragment": "  ∀ (V : Type) [DecidableEq V] (v₀ : V) (v : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry v) → (∀ s σ, v s σ ≠ v₀) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that, for every choice of the vertex data satisfying the stated assumptions and all $d,n\\in\\mathbb N$ with $d\\ge 1$ and $n\\ge d+1$,\n$$\nK^{(d)}(n)=\\{0\\}\\cup K^{(0)}(n-d)?\n$$\nThe source writes the distinct values in ascending order. Set equality expresses exactly equality of those lists.",
+      "id": "dimension-shift",
+      "lean_fragment": "    ∀ d n : ℕ, 1 ≤ d → d + 1 ≤ n →\n      DorogovtsevKrapivskyDegreeShift.degreeSet\n          (DorogovtsevKrapivskyDegreeShift.dsc v₀ v n) d =\n        insert 0 (DorogovtsevKrapivskyDegreeShift.degreeSet\n          (DorogovtsevKrapivskyDegreeShift.dsc v₀ v (n - d)) 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47b9251a6147555cfc4f1281fdd0dd7785f54a47",
+  "reading": {
+    "en": {
+      "contribution": "The identity reduces the distinct upper degrees of positive-dimensional faces to distinct vertex degrees at generation n−d with zero adjoined. For fixed positive n−d it gives a stationary degree set.",
+      "credit": "S. N. Dorogovtsev and P. L. Krapivsky pose Eq. (34) in arXiv:2507.07402v1 in 2025. TrureTuring proves it in DeterministicSimplicialDegreeShift.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The authors study how upper degrees depend on the growth generation and the dimension of faces in a deterministic simplicial complex.",
+      "statement": "In the unconstrained deterministic simplicial complex (DSC) model, define the finite family $C_s$ of nonempty simplices by\n$$\nC_0=\\{\\{v_0\\}\\},\\qquad\nC_{s+1}=C_s\\cup\\bigcup_{\\sigma\\in C_s}\n\\bigl\\{\\{v(s+1,\\sigma)\\}\\cup\\beta:\\beta\\subseteq\\sigma\\bigr\\}.\n$$\nHere $\\beta$ may be empty. A $d$-simplex has $d+1$ vertices. For any $\\tau\\in C_n$, define its upper degree by\n$$\nk_{C_n}(\\tau)=\\#\\{\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\}.\n$$\nLet\n$$\nK^{(d)}(n)=\\{k_{C_n}(\\tau):\\tau\\in C_n,\\ |\\tau|=d+1\\}\n$$\nbe the set of distinct upper degrees of the $d$-simplices at generation $n$. Is it true that, for every choice of the vertex data satisfying the stated assumptions and all $d,n\\in\\mathbb N$ with $d\\ge 1$ and $n\\ge d+1$,\n$$\nK^{(d)}(n)=\\{0\\}\\cup K^{(0)}(n-d)?\n$$\nThe source writes the distinct values in ascending order. Set equality expresses exactly equality of those lists.",
+      "title": "Dorogovtsev–Krapivsky conjecture on distinct upper degrees of deterministic simplicial complexes (Equation 34)"
+    },
+    "zh": {
+      "contribution": "该等式用第 n−d 代的互异顶点度和零值刻画第 n 代正维面的互异上度，说明代次与维数之差固定为正整数时上度集合的稳定性。",
+      "credit": "S. N. Dorogovtsev 与 P. L. Krapivsky 在 2025 年的 arXiv:2507.07402v1 中提出式 (34)。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中的 DeterministicSimplicialDegreeShift.result 给出完整证明。",
+      "motivation": "原论文研究确定性单纯复形逐代增长时，不同维数的面的上度。",
+      "statement": "在无约束的确定性单纯复形（DSC）模型中，递归定义由非空单纯形组成的有限族 $C_s$：\n$$\nC_0=\\{\\{v_0\\}\\},\\qquad\nC_{s+1}=C_s\\cup\\bigcup_{\\sigma\\in C_s}\n\\bigl\\{\\{v(s+1,\\sigma)\\}\\cup\\beta:\\beta\\subseteq\\sigma\\bigr\\}.\n$$\n其中 $\\beta$ 可以为空集。$d$ 维单纯形恰有 $d+1$ 个顶点。对任意 $\\tau\\in C_n$，定义其上度为\n$$\nk_{C_n}(\\tau)=\\#\\{\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\}.\n$$\n记\n$$\nK^{(d)}(n)=\\{k_{C_n}(\\tau):\\tau\\in C_n,\\ |\\tau|=d+1\\}\n$$\n为第 $n$ 代复形中 $d$ 维单纯形所有不同上度值组成的集合。对于满足上述假设的任意顶点数据及任意 $d,n\\in\\mathbb N$，若 $d\\ge1$ 且 $n\\ge d+1$，是否总有\n$$\nK^{(d)}(n)=\\{0\\}\\cup K^{(0)}(n-d)?\n$$\n原文将这些互异的上度值按升序列出，集合相等恰好对应这些列表相等。",
+      "title": "Dorogovtsev–Krapivsky 确定性单纯复形上度集合的维数平移猜想（式 34）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024640-8184-DorogovtsevKrapivskyDegreeShift",
+  "review_scope": {
+    "boundary_cases": "Generation zero supplies only the seed. The first case is d=1 and n=2, and n=d+1 is the lower boundary for each positive dimension.",
+    "correspondence": {
+      "conclusion": "The distinct upper degrees of d-faces at generation n equal the distinct vertex degrees at generation n−d with zero adjoined.",
+      "correspondence": "Powerset and insert form each new face, filter and card count upper cofaces, and sorting the attained degree set recovers the ascending distinct list.",
+      "definitions": "The recursion encodes §II.A and the coface count encodes the upper degree from page 2. The set of attained degrees encodes Eq. (32).",
+      "hypotheses": "The process begins with a single vertex. The growth is unconstrained and assigns a fresh vertex to every previous face. The Lean premises encode freshness and preserve both arithmetic bounds.",
+      "reviewer": "site-review-lMBNqBpw1pYb1BDMIqf88rp8NjaZHzSpKngoQ32OXD0",
+      "scope": "The obligation is the entire conjectured equality of Eq. (34). The paper poses separate statements on multiplicities and on constrained models.",
+      "source_statement": "The conjecture is Eq. (34) on page 5 of the fixed arXiv version, with both bounds in the sentence immediately following the equation."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the growth and degrees locally. The proof candidate cites the fixed TrureTuring declaration.",
+    "domains": "Vertex labels range over an arbitrary Type with decidable equality. Generations, dimensions and degrees are natural numbers, and faces and families are finite.",
+    "nonvacuity": "With vertex labels in ℕ, pairing the step with the binary code of the parent and adding one provides an admissible map away from seed zero.",
+    "preparer": "site-publication-47b9251a6147555cfc4f1281fdd0dd7785f54a47",
+    "reviewer": "site-review-lMBNqBpw1pYb1BDMIqf88rp8NjaZHzSpKngoQ32OXD0",
+    "source_sha256": "2c2da55c93d668f88af62bdc14ab8a06045052d944785d53c677727ab76f3639",
+    "target_digest": "d708c89e4cf2fd2a0fe9944f381fd0ba9e07542d10da9411cc224fd5ee474a22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. N. Dorogovtsev",
+      "P. L. Krapivsky"
+    ],
+    "locator": "arXiv:2507.07402v1, §II.C, Eq. (34), printed and PDF p. 5, with the bounds n ≥ d + 1 and d ≥ 1. See p. 2 for the model and upper degree, §II.C Eq. (32) on p. 4 for distinct values.",
+    "path": "README.md",
+    "prior_credit": "Dorogovtsev and Krapivsky propose Eq. (34) as a conjecture in the fixed paper. TrureTuring proves the full conjecture in D5.S3.StatisticalMechanics.DeterministicSimplicialDegreeShift.result at 60e05b8f00446405fcf3d4251896a4c004852ef7, with the growth and degree definitions on lines 14–31.",
+    "revision": "47b9251a6147555cfc4f1281fdd0dd7785f54a47",
+    "sha256": "2c2da55c93d668f88af62bdc14ab8a06045052d944785d53c677727ab76f3639"
+  },
+  "source_digest": "2c2da55c93d668f88af62bdc14ab8a06045052d944785d53c677727ab76f3639",
+  "sources": {
+    "README.md": {
+      "sha256": "2c2da55c93d668f88af62bdc14ab8a06045052d944785d53c677727ab76f3639"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef DorogovtsevKrapivskyDegreeShift.dsc {V : Type} [DecidableEq V]\n    (v₀ : V) (v : ℕ → Finset V → V) : ℕ → Finset (Finset V)\n  | 0 => {{v₀}}\n  | s + 1 => DorogovtsevKrapivskyDegreeShift.dsc v₀ v s ∪\n      (DorogovtsevKrapivskyDegreeShift.dsc v₀ v s).biUnion\n        (fun σ => σ.powerset.image (fun β => insert (v (s + 1) σ) β))\n\ndef DorogovtsevKrapivskyDegreeShift.upperDegree {V : Type} [DecidableEq V]\n    (C : Finset (Finset V)) (τ : Finset V) : ℕ :=\n  (C.filter (fun ρ => τ ⊆ ρ ∧ ρ.card = τ.card + 1)).card\n\ndef DorogovtsevKrapivskyDegreeShift.degreeSet {V : Type} [DecidableEq V]\n    (C : Finset (Finset V)) (d : ℕ) : Set ℕ :=\n  {k | ∃ τ ∈ C, τ.card = d + 1 ∧ DorogovtsevKrapivskyDegreeShift.upperDegree C τ = k}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [DecidableEq V] (v₀ : V) (v : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry v) → (∀ s σ, v s σ ≠ v₀) →\n    ∀ d n : ℕ, 1 ≤ d → d + 1 ≤ n →\n      DorogovtsevKrapivskyDegreeShift.degreeSet\n          (DorogovtsevKrapivskyDegreeShift.dsc v₀ v n) d =\n        insert 0 (DorogovtsevKrapivskyDegreeShift.degreeSet\n          (DorogovtsevKrapivskyDegreeShift.dsc v₀ v (n - d)) 0)\n",
+    "state": "preparing",
+    "target_digest": "d708c89e4cf2fd2a0fe9944f381fd0ba9e07542d10da9411cc224fd5ee474a22"
+  },
+  "target_id": "proposition"
+}
