@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024640-8184-DorogovtsevKrapivskyDegreeShift",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the unconstrained deterministic simplicial complex (DSC) model, define the finite family $C_s$ of nonempty simplices by\n$$\nC_0=\\{\\{v_0\\}\\},\\qquad\nC_{s+1}=C_s\\cup\\bigcup_{\\sigma\\in C_s}\n\\bigl\\{\\{v(s+1,\\sigma)\\}\\cup\\beta:\\beta\\subseteq\\sigma\\bigr\\}.\n$$\nHere $\\beta$ may be empty. A $d$-simplex has $d+1$ vertices. For any $\\tau\\in C_n$, define its upper degree by\n$$\nk_{C_n}(\\tau)=\\#\\{\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\}.\n$$\nLet\n$$\nK^{(d)}(n)=\\{k_{C_n}(\\tau):\\tau\\in C_n,\\ |\\tau|=d+1\\}\n$$\nbe the set of distinct upper degrees of the $d$-simplices at generation $n$. Is it true that, for every choice of the vertex data satisfying the stated assumptions and all $d,n\\in\\mathbb N$ with $d\\ge 1$ and $n\\ge d+1$,\n$$\nK^{(d)}(n)=\\{0\\}\\cup K^{(0)}(n-d)?\n$$\nThe source writes the distinct values in ascending order. Set equality expresses exactly equality of those lists.",
+          "title": "Dorogovtsev–Krapivsky conjecture on distinct upper degrees of deterministic simplicial complexes (Equation 34)",
+          "value": "The identity reduces distinct upper degrees in every positive dimension to the ordinary vertex degrees at an earlier generation, with zero adjoined. It gives the stationarity of the distinct degree sets along fixed generation-minus-dimension slices and explains the dimension shift of extreme distinct degrees."
+        },
+        "zh": {
+          "statement": "在无约束的确定性单纯复形（DSC）模型中，递归定义由非空单纯形组成的有限族 $C_s$：\n$$\nC_0=\\{\\{v_0\\}\\},\\qquad\nC_{s+1}=C_s\\cup\\bigcup_{\\sigma\\in C_s}\n\\bigl\\{\\{v(s+1,\\sigma)\\}\\cup\\beta:\\beta\\subseteq\\sigma\\bigr\\}.\n$$\n其中 $\\beta$ 可以为空集。$d$ 维单纯形恰有 $d+1$ 个顶点。对任意 $\\tau\\in C_n$，定义其上度为\n$$\nk_{C_n}(\\tau)=\\#\\{\\rho\\in C_n:\\tau\\subseteq\\rho,\\ |\\rho|=|\\tau|+1\\}.\n$$\n记\n$$\nK^{(d)}(n)=\\{k_{C_n}(\\tau):\\tau\\in C_n,\\ |\\tau|=d+1\\}\n$$\n为第 $n$ 代复形中 $d$ 维单纯形所有不同上度值组成的集合。对于满足上述假设的任意顶点数据及任意 $d,n\\in\\mathbb N$，若 $d\\ge1$ 且 $n\\ge d+1$，是否总有\n$$\nK^{(d)}(n)=\\{0\\}\\cup K^{(0)}(n-d)?\n$$\n原文将这些互异的上度值按升序列出，集合相等恰好对应这些列表相等。",
+          "title": "Dorogovtsev–Krapivsky 确定性单纯复形上度集合的维数平移猜想（式 34）",
+          "value": "该恒等式将所有正维数单纯形的互异上度值归结为较早一代的普通顶点度，再加入零值。它刻画了代次与维数之差固定时上度集合的稳定性，并解释极端互异上度值的维数平移关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. N. Dorogovtsev",
+          "P. L. Krapivsky"
+        ],
+        "locator": "arXiv:2507.07402v1, §II.C, Eq. (34), printed and PDF p. 5, with the bounds n ≥ d + 1 and d ≥ 1. See p. 2 for the model and upper degree, §II.C Eq. (32) on p. 4 for distinct values.",
+        "path": "README.md",
+        "prior_credit": "Dorogovtsev and Krapivsky propose Eq. (34) as a conjecture in the fixed paper. TrureTuring proves the full conjecture in D5.S3.StatisticalMechanics.DeterministicSimplicialDegreeShift.result at 60e05b8f00446405fcf3d4251896a4c004852ef7, with the growth and degree definitions on lines 14–31.",
+        "revision": "47b9251a6147555cfc4f1281fdd0dd7785f54a47",
+        "sha256": "2c2da55c93d668f88af62bdc14ab8a06045052d944785d53c677727ab76f3639"
+      },
+      "state": "preparing",
+      "target_digest": "d708c89e4cf2fd2a0fe9944f381fd0ba9e07542d10da9411cc224fd5ee474a22"
+    }
+  }
 }
